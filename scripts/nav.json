@@ -7,16 +7,16 @@
         "link": "/quickstart"
       },
       {
-        "text": "Writing more pages",
-        "link": "/more-pages"
-      },
-      {
-        "text": "Custom navbar",
-        "link": "/custom-navbar"
+        "text": "Adding pages",
+        "link": "/adding-pages"
       },
       {
         "text": "Cover page",
         "link": "/cover"
+      },
+      {
+        "text": "Custom navbar",
+        "link": "/custom-navbar"
       }
     ]
   },
@@ -77,12 +77,21 @@
         "link": "/pwa"
       },
       {
-        "text": "Server-Side Rendering (SSR)",
-        "link": "/ssr"
-      },
-      {
         "text": "Embed Files",
         "link": "/embed-files"
+      },
+      {
+        "text": "UI Kit",
+        "link": "/ui-kit"
+      }
+    ]
+  },
+  {
+    "text": "Upgrading",
+    "items": [
+      {
+        "text": "v4 to v5",
+        "link": "/v5-upgrade"
       }
     ]
   },

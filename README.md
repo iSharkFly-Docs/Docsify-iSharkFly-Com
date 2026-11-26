@@ -8,7 +8,7 @@ docsify.isharkfly.com 站点源码。站点使用 [VitePress](https://vitepress.
 ## 目录结构
 
 ```
-├── src/                     英文原文（来自 docsify v4.13.1 的 docs/，不要手动修改）
+├── src/                     英文原文（来自 docsify v5.1.0 的 docs/，不要手动修改）
 │   └── public/              静态资源（_media/、_images/）
 ├── i18n/
 │   ├── zh/                  中文译文，与 src/ 路径一一对应
@@ -46,11 +46,11 @@ node .vitepress/node_modules/vitepress/bin/vitepress.js build .   # 构建到 .v
 ## 更新英文原文
 
 ```bash
-git clone --depth 1 --branch v4.13.1 https://github.com/docsifyjs/docsify.git /tmp/docsify
+git clone --depth 1 --branch v5.1.0 https://github.com/docsifyjs/docsify.git /tmp/docsify
 node scripts/import-docsify.mjs /tmp/docsify
 ```
 
-导入时会把 docsify 特有的语法转换为 VitePress 语法：`?>` / `!>` 转为 `::: tip` / `::: warning`，`xxx.md?id=yyy` 链接转为 `/xxx#yyy`，`':include'` 嵌入改为内联内容、代码块或 `<iframe>`，依赖 docsify 运行时的 `<script>` / `<style>` 演示会被移除。
+导入时会把 docsify 特有的语法转换为 VitePress 语法：`?>` / `!>` 转为 `::: tip` / `::: warning`，单行的 `> [!TIP] 文字` 拆成 VitePress 支持的提示块格式，标题后的 `:id=xxx` 转为 `{#xxx}`，`xxx.md?id=yyy` 链接转为 `/xxx#yyy`，`':include'` 嵌入改为内联内容、代码块或 `<iframe>`，依赖 docsify 运行时的 `<script>` / `<style>` 演示会被移除。
 
 ## 部署
 

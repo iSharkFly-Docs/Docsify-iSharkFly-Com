@@ -22,9 +22,9 @@ const EN_PREFIX = '/en';
 const zhSidebarText: Record<string, string> = {
   'Getting started': '入门',
   'Quick start': '快速开始',
-  'Writing more pages': '多页文档',
-  'Custom navbar': '定制导航栏',
+  'Adding pages': '添加页面',
   'Cover page': '封面',
+  'Custom navbar': '定制导航栏',
   'Customization': '定制化',
   'Configuration': '配置项',
   'Themes': '主题',
@@ -39,8 +39,10 @@ const zhSidebarText: Record<string, string> = {
   'Vue compatibility': '兼容 Vue',
   'CDN': 'CDN',
   'Offline Mode (PWA)': '离线模式（PWA）',
-  'Server-Side Rendering (SSR)': '服务端渲染（SSR）',
   'Embed Files': '文件嵌入',
+  'UI Kit': 'UI 组件',
+  'Upgrading': '升级',
+  'v4 to v5': '从 v4 升级到 v5',
   'Awesome docsify': 'Awesome docsify',
   'Changelog': '更新日志',
 };
@@ -234,6 +236,22 @@ export default defineConfig({
   } as DefaultTheme.Config,
   vite: {
     build: { chunkSizeWarningLimit: 4096 },
+    plugins: [
+      {
+        // 文档工具链只安装在 .vitepress/node_modules，项目根目录没有 node_modules。
+        // SSR 构建时 site/*.md 会 import "vue" 和 "vue/server-renderer"，Vite 从 site/ 向上查找
+        // 解析不到（Jenkins 上报 "Rollup failed to resolve import"；本地若上级目录恰好有
+        // node_modules 则不会暴露）。SSR 产物在 .vitepress/.temp/ 中由 Node 运行，能从
+        // .vitepress/node_modules 加载这些包，所以 SSR 时直接标为 external。
+        // 浏览器端构建不受影响：VitePress 已为 "vue" 配置了指向自身依赖的别名。
+        name: 'docs-tools-ssr-externals',
+        enforce: 'pre',
+        resolveId(id, _importer, options) {
+          if (options?.ssr && /^(vue|@vue\/[^/]+)(\/.*)?$/.test(id))
+            return { id, external: true };
+        },
+      },
+    ],
     resolve: {
       alias: [
         {

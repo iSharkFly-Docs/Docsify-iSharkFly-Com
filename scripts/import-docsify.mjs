@@ -5,6 +5,8 @@
 //
 // Docsify-only Markdown is rewritten for VitePress:
 //   - `?> text` / `!> text`             -> ::: tip / ::: warning containers
+//   - `> [!TIP] text` (v5, one line)     -> GitHub alert with the marker on its own line
+//   - `## Title :id=x`                   -> `## Title {#x}`
 //   - [x](page.md?id=a), [x](zh-cn/a.md) -> [x](/page#a)
 //   - [x](file ':include ...')          -> inlined content, code block or <iframe>
 //   - <output> live demos                -> <output v-pre> (not compiled by Vue)
@@ -46,16 +48,17 @@ function rewriteLinkTarget(target) {
   if (STATIC_DIRS.some(dir => rel.startsWith(`${dir}/`)))
     return `/${rel}`;
 
-  // Older Chinese pages link to "zh-cn/page" without the .md extension.
+  // Links may omit the .md extension: older Chinese pages use "zh-cn/page", and v5 pages
+  // link to the remote aliases as "awesome?id=themes".
+  const extensionless = rel.match(/^([^?#.]*?)\/?(?:\?id=([^#&]+))?(?:#(.*))?$/);
   const match = rel.match(/^([^?#]*?)\.md(?:\?id=([^#&]+))?(?:#(.*))?$/)
-    ?? (/^(\.\.?\/)*\/?zh-cn\//.test(target) ? rel.match(/^([^?#]*?)\/?(?:\?id=([^#&]+))?(?:#(.*))?$/) : null);
+    ?? (extensionless && (/^(\.\.?\/)*\/?zh-cn\//.test(target) || REMOTE_PAGES[extensionless[1]]) ? extensionless : null);
   if (!match)
     return target;
   const [, page, id, hash] = match;
-  if (REMOTE_PAGES[page])
-    return REMOTE_PAGES[page];
-  const url = page === 'README' || page === '' ? '/' : `/${page.replace(/\/README$/, '/')}`;
   const anchor = id ?? hash;
+  const url = REMOTE_PAGES[page]
+    ?? (page === 'README' || page === '' ? '/' : `/${page.replace(/\/README$/, '/')}`);
   return anchor ? `${url}#${anchor}` : url;
 }
 
@@ -116,7 +119,10 @@ function convertInclude(label, target, options, docsDir) {
   const ext = path.extname(file).slice(1);
   if (opts.type === 'code' || ext !== 'md') {
     const lang = opts.text ? 'text' : (CODE_LANG[ext] ?? ext);
-    return ['```' + lang, ...content.replace(/\s+$/, '').split('\n'), '```'];
+    // Use a fence longer than any backtick run in the content (a page may embed its own source).
+    const longest = Math.max(2, ...(content.match(/`+/g) ?? []).map(run => run.length));
+    const fence = '`'.repeat(longest + 1);
+    return [fence + lang, ...content.replace(/\s+$/, '').split('\n'), fence];
   }
   return convertMarkdown(content, docsDir).replace(/\s+$/, '').split('\n');
 }
@@ -150,9 +156,32 @@ function convertMarkdown(text, docsDir) {
       continue;
     }
 
-    const include = line.match(/^\s*\[([^\]]*)\]\((\S+)\s+'([^']*:include[^']*)'\)\s*$/);
+    const include = line.match(/^\s*\[([^\]]*)\]\((\S+)\s+(['"])([^'"]*:include[^'"]*)\3\)\s*$/);
     if (include) {
-      out.push(...convertInclude(include[1], include[2], include[3], docsDir));
+      out.push(...convertInclude(include[1], include[2], include[4], docsDir));
+      continue;
+    }
+
+    // Docsify v5 allows "> [!TIP] text" on one line, with lazy continuation lines; VitePress
+    // needs the alert marker on its own line and every line prefixed with ">".
+    const alert = line.match(/^(\s*)>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*(.*)$/i);
+    if (alert) {
+      const [, indent, type, rest] = alert;
+      out.push(`${indent}> [!${type.toUpperCase()}]`);
+      if (rest)
+        out.push(`${indent}> ${rewriteLinks(rest)}`);
+      while (i + 1 < lines.length && lines[i + 1].trim() !== '' && !/^\s*(#|```|~~~)/.test(lines[i + 1])) {
+        const next = lines[++i];
+        out.push(/^\s*>/.test(next) ? rewriteLinks(next) : `${indent}> ${rewriteLinks(next.trim())}`);
+      }
+      continue;
+    }
+
+    // Heading ids: "## Title :id=custom-id" -> "## Title {#custom-id}"; drop docsify-ignore markers.
+    if (/^#{1,6}\s/.test(line)) {
+      out.push(rewriteLinks(line)
+        .replace(/\s*(<!--\s*)?\{docsify-ignore(-all)?\}(\s*-->)?/g, '')
+        .replace(/\s+:id=(\S+)\s*$/, ' {#$1}'));
       continue;
     }
 
@@ -170,8 +199,11 @@ function convertMarkdown(text, docsDir) {
     }
 
     out.push(rewriteLinks(line)
-      .replace(/\s*\{docsify-ignore(-all)?\}/g, '')
-      .replace(/<output(?![^>]*\bv-pre\b)/g, '<output v-pre'));
+      .replace(/<output(?![^>]*\bv-pre\b)/g, '<output v-pre')
+      // HTML attributes pointing at static files must be absolute, or Vite resolves them as modules.
+      .replace(/\b(src|href|srcset)="(?:\.\.?\/)*(_media|_images)\//g, '$1="/$2/')
+      // Upstream ui-kit.md writes "<figcaption>1<figcaption>"; browsers tolerate it, Vue does not.
+      .replace(/<figcaption>([^<]*)<figcaption>/g, '<figcaption>$1</figcaption>'));
   }
   return out.join('\n');
 }

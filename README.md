@@ -1,32 +1,61 @@
-## docsify
+# docsify 中文文档
 
-> 一个神奇的文档网站生成器。
+docsify.isharkfly.com 站点源码。站点使用 [VitePress](https://vitepress.dev/) 构建，部署到 Cloudflare Workers Static Assets，项目结构与 Angular-iSharkFly-Com 保持一致。
 
-## 概述
+- 中文（默认）：`/<路径>`
+- 英文原文：`/en/<路径>`
 
-docsify 可以快速帮你生成文档网站。不同于 GitBook、Hexo 的地方是它不会生成静态的 `.html` 文件，所有转换工作都是在运行时。如果你想要开始使用它，只需要创建一个 `index.html` 就可以开始编写文档并直接[部署在 GitHub Pages](zh-cn/deploy.md)。
+## 目录结构
 
-查看[快速开始](zh-cn/quickstart.md)了解详情。
+```
+├── src/                     英文原文（来自 docsify v4.13.1 的 docs/，不要手动修改）
+│   └── public/              静态资源（_media/、_images/）
+├── i18n/
+│   ├── zh/                  中文译文，与 src/ 路径一一对应
+│   └── TRANSLATION-GUIDE.md 翻译规范
+├── scripts/
+│   ├── import-docsify.mjs   从 docsify 仓库导入英文原文和侧边栏（nav.json）
+│   ├── nav.json             侧边栏（英文），由 import-docsify.mjs 生成
+│   ├── generate.mjs         生成 .vitepress/generated/site.json
+│   └── sync-zh.mjs          组装 site/：中文放在根路径，英文放在 site/en/
+├── site/                    构建时生成（git 忽略）
+├── .vitepress/
+│   ├── config.mts           VitePress 配置
+│   └── theme/               主题：语言切换、未翻译提示
+├── wrangler.jsonc           Cloudflare 部署配置
+└── Jenkinsfile              CI：构建并部署到 Cloudflare
+```
 
-## 特性
+## 本地开发
 
-- 无需构建，写完文档直接发布
-- 容易使用并且轻量 (压缩后 ~21kB)
-- 智能的全文搜索
-- 提供多套主题
-- 丰富的 API
-- 支持 Emoji
-- 兼容 IE11
-- 支持服务端渲染 SSR ([示例](https://github.com/docsifyjs/docsify-ssr-demo))
+文档工具链安装在 `.vitepress/node_modules`（与 Jenkins 一致）：
 
-## 示例
+```bash
+npm install --prefix .vitepress --no-save --no-package-lock vitepress@1.6.3 vue@3.5.13 wrangler@4.164.0
 
-可以查看 [Showcase](https://github.com/docsifyjs/docsify/#showcase) 来了解更多在使用 docsify 的文档项目。
+node scripts/generate.mjs
+node scripts/sync-zh.mjs
+node .vitepress/node_modules/vitepress/bin/vitepress.js dev .     # 本地预览
+node .vitepress/node_modules/vitepress/bin/vitepress.js build .   # 构建到 .vitepress/dist
+```
 
-## 捐赠
+修改 `src/` 或 `i18n/zh/` 后需要重新运行 `sync-zh.mjs`。
 
-如果你觉得 docsify 对你有帮助，或者想对我微小的工作一点资瓷，欢迎给我[捐赠](https://github.com/QingWei-Li/donate)。
+> Windows 下请在盘符为大写的路径中运行（例如 `D:\WorkDir\...`），否则 VitePress 构建会报 `Cannot read properties of undefined (reading 'imports')`。
 
-## 社区
+## 更新英文原文
 
-在 [Discord](https://discord.gg/3NwKFyR) 的社区里可以找到 docsify 的用户和开发者团队。
+```bash
+git clone --depth 1 --branch v4.13.1 https://github.com/docsifyjs/docsify.git /tmp/docsify
+node scripts/import-docsify.mjs /tmp/docsify
+```
+
+导入时会把 docsify 特有的语法转换为 VitePress 语法：`?>` / `!>` 转为 `::: tip` / `::: warning`，`xxx.md?id=yyy` 链接转为 `/xxx#yyy`，`':include'` 嵌入改为内联内容、代码块或 `<iframe>`，依赖 docsify 运行时的 `<script>` / `<style>` 演示会被移除。
+
+## 部署
+
+Jenkins 多分支流水线（见 `Jenkinsfile`）：
+
+- `main` 分支：部署到 Worker `docsify-isharkfly-com`
+- Tag：部署到 `production` 环境
+- 其他分支 / PR：上传 Preview 版本

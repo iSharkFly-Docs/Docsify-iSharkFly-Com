@@ -1,0 +1,26 @@
+:root {
+  --vp-c-brand-1: #42b983;
+  --vp-c-brand-2: #33a06f;
+  --vp-c-brand-3: #2a8a5e;
+  --vp-c-brand-soft: rgba(66, 185, 131, 0.14);
+}
+
+.dark {
+  --vp-c-brand-1: #5fd19f;
+  --vp-c-brand-2: #42b983;
+  --vp-c-brand-3: #33a06f;
+  --vp-c-brand-soft: rgba(95, 209, 159, 0.16);
+}
+
+/* docsify 文档中的 <output> 演示块 */
+.vp-doc output {
+  display: block;
+  margin: 16px 0;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.vp-doc img {
+  display: inline-block;
+}

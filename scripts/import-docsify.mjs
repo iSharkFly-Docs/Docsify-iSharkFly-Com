@@ -124,6 +124,8 @@ function convertInclude(label, target, options, docsDir) {
     const fence = '`'.repeat(longest + 1);
     return [fence + lang, ...content.replace(/\s+$/, '').split('\n'), fence];
   }
+  // Docsify drops the YAML front matter of embedded Markdown files (front-matter plugin).
+  content = content.replace(/^---\n[\s\S]*?\n---\n+/, '');
   return convertMarkdown(content, docsDir).replace(/\s+$/, '').split('\n');
 }
 

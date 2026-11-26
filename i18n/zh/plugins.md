@@ -1,15 +1,20 @@
 # 插件列表
 
-## 全文搜索 - Search
+以下是 Docsify 的内置插件（Plugin）和外部插件。
 
-全文搜索插件会根据当前页面上的超链接获取文档内容，在 `localStorage` 内建立文档索引。默认过期时间为一天，当然我们可以自己指定需要缓存的文件列表或者配置过期时间。
+另请参阅如何[编写插件](/write-a-plugin)。
 
+## 全文搜索
+
+默认情况下，插件会识别当前页面上的超链接，并把内容保存在 `IndexedDB` 中。你也可以指定要索引的文件路径。
+
+<!-- prettier-ignore -->
 ```html
 <script>
   window.$docsify = {
     search: 'auto', // 默认值
 
-    search : [
+    search: [
       '/',            // => /README.md
       '/guide',       // => /guide.md
       '/get-started', // => /get-started.md
@@ -18,212 +23,222 @@
 
     // 完整配置参数
     search: {
-      maxAge: 86400000, // 过期时间，单位毫秒，默认一天
-      paths: [], // or 'auto'
+      // 在侧边栏中的位置（默认：作为第一个子元素插入）
+      // 可选指定 insertAfter 或 insertBefore（二选一）
+      insertAfter: '.app-name', // .sidebar 范围内的 CSS 选择器
+      insertBefore: '.sidebar-nav', // .sidebar 范围内的 CSS 选择器
+
+      maxAge: 86400000, // 过期时间，默认一天
+      paths: [], // 要搜索的文件列表 string[]，或设为 'auto' 根据侧边栏自动发现
       placeholder: 'Type to search',
 
-      // 支持本地化
+      // 本地化
       placeholder: {
         '/zh-cn/': '搜索',
-        '/': 'Type to search'
+        '/': 'Type to search',
       },
 
       noData: 'No Results!',
 
-      // 支持本地化
+      // 本地化
       noData: {
         '/zh-cn/': '找不到结果',
-        '/': 'No Results'
+        '/': 'No Results',
       },
 
-      // 搜索标题的最大层级, 1 - 6
+      // 搜索标题的最大层级，1 - 6
       depth: 2,
 
-      hideOtherSidebarContent: false, // 是否隐藏其他侧边栏内容
+      hideOtherSidebarContent: true, // 自 v5 起已弃用
 
-      // 避免搜索索引冲突
-      // 同一域下的多个网站之间
+      // 避免同一域名下的多个网站
+      // 之间发生搜索索引冲突
       namespace: 'website-1',
 
-      // 使用不同的索引作为路径前缀（namespaces）
-      // 注意：仅适用于 paths: 'auto' 模式
+      // 为不同的路径前缀（命名空间）使用不同的索引。
+      // 注意：仅在 'auto' 模式下有效。
       //
-      // 初始化索引时，我们从侧边栏查找第一个路径
-      // 如果它与列表中的前缀匹配，我们将切换到相应的索引
+      // 初始化索引时，会查找侧边栏中的第一个路径。
+      // 如果它与列表中的某个前缀匹配，就切换到对应的索引。
       pathNamespaces: ['/zh-cn', '/ru-ru', '/ru-ru/v1'],
 
-      // 您可以提供一个正则表达式来匹配前缀。在这种情况下，
-      // 匹配到的字符串将被用来识别索引
-      pathNamespaces: /^(\/(zh-cn|ru-ru))?(\/(v1|v2))?/
-    }
-  }
+      // 也可以提供一个正则表达式来匹配前缀。这种情况下，
+      // 匹配到的子字符串将用于识别索引
+      pathNamespaces: /^(\/(zh-cn|ru-ru))?(\/(v1|v2))?/,
+
+      // 显示每条结果的来源（默认：'none'）
+      // 'page'：页面标题，例如 "Guide"
+      // 'breadcrumb'：侧边栏路径，例如 "Basics › Guide"
+      resultSource: 'none',
+    },
+  };
 </script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/search.min.js"></script>
 ```
 
-当执行全文搜索时，该插件会忽略双音符（例如，"cafe" 也会匹配 "café"）。像 IE11 这样的旧版浏览器需要使用以下 [String.normalize()](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize) polyfill 来忽略双音符：
+执行全文搜索时，该插件会忽略变音符号（例如，"cafe" 也会匹配 "café"）。
 
-```html
-<script src="//polyfill.io/v3/polyfill.min.js?features=String.prototype.normalize"></script>
-```
+## Google Analytics
 
-## 谷歌统计 - Google Analytics
+> 从 2023 年 7 月 1 日起，Google 的 Universal Analytics 服务将不再处理标准媒体资源中的新数据。请尽早设置并切换到 Google Analytics 4 媒体资源，并改用 docsify 的 gtag.js 插件。
 
-需要配置 track id 才能使用。
+引入插件并配置跟踪 ID（track id）。
 
 ```html
 <script>
   window.$docsify = {
-    ga: 'UA-XXXXX-Y'
-  }
+    ga: 'UA-XXXXX-Y',
+  };
 </script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/ga.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/ga.min.js"></script>
 ```
 
-也可以通过 `data-ga` 配置 id。
+也可以通过 `data-ga` 配置。
+
+<!-- prettier-ignore -->
+```html
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js" data-ga="UA-XXXXX-Y"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/ga.min.js"></script>
+```
+
+## Google Analytics 4 (GA4)
+
+引入插件并配置跟踪 ID。
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js" data-ga="UA-XXXXX-Y"></script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/ga.min.js"></script>
+<script>
+  // 单个 ID
+  window.$docsify = {
+    gtag: 'UA-XXXXX-Y',
+  };
+
+  // 多个 ID
+  window.$docsify = {
+    gtag: [
+      'G-XXXXXXXX', // Google Analytics 4 (GA4)
+      'UA-XXXXXXXX', // Google Universal Analytics (GA3)
+      'AW-XXXXXXXX', // Google Ads
+      'DC-XXXXXXXX', // Floodlight
+    ],
+  };
+</script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/gtag.min.js"></script>
 ```
 
-## emoji
+## Emoji
 
-默认是提供 emoji 解析的，能将类似 `:100:` 解析成 :100:。但是它不是精准的，因为没有处理非 emoji 的字符串。如果你需要正确解析 emoji 字符串，你可以引入这个插件。
+渲染更完整的 emoji 短代码集合。没有这个插件时，Docsify 只能渲染有限数量的 emoji 短代码。
+
+> [!IMPORTANT] 重要
+> 自 v4.13 起已弃用。Docsify 不再需要这个插件即可完整支持 emoji。
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/emoji.min.js"></script>
 ```
 
-::: tip
-如果你不想解析成表情符号，可以使用__colon_<span>_</span>或`&#58;`。如果你需要在标题中使用，我们建议使用`&#58;`。例如，`&#58;100:`。
-:::
+## 外链脚本
 
-## 外链脚本 - External Script
-
-如果文档里的 script 是内联脚本，可以直接执行；而如果是外链脚本（即 js 文件内容由 `src` 属性引入），则需要使用此插件。
+如果页面中的脚本是外链脚本（通过 `src` 属性引入 js 文件），则需要使用此插件才能让它运行。
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/external-script.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/external-script.min.js"></script>
 ```
 
-## 图片缩放 - Zoom image
+## 图片缩放
 
-Medium's 风格的图片缩放插件. 基于 [medium-zoom](https://github.com/francoischalifour/medium-zoom)。
+Medium 风格的图片缩放，基于 [medium-zoom](https://github.com/francoischalifour/medium-zoom)。
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/zoom-image.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/zoom-image.min.js"></script>
 ```
 
-忽略某张图片
+排除特定图片
 
 ```markdown
-![](image.png ":no-zoom")
+![](image.png ':no-zoom')
 ```
 
-## 在 Github 上编辑
+## 在 GitHub 上编辑
 
-在每一页上添加 `Edit on github` 按钮. 由第三方库提供, 查看 [document](https://github.com/njleonzhang/docsify-edit-on-github)
+在每个页面上添加 `Edit on github` 按钮。由 [@njleonzhang](https://github.com/njleonzhang) 提供，详见此[文档](https://github.com/njleonzhang/docsify-edit-on-github)。
 
 ## 代码即时预览和 jsfiddle 集成
 
-通过这个插件，示例代码可以在页面上即时呈现，让读者可以立即看到预览。当读者展开演示框时，源码和说明就会显示在那里，如果点击`Try in Jsfiddle`按钮，`jsfiddle.net`就会打开这个例子的代码，让读者自己修改代码和测试。
+通过这个插件，示例代码可以即时渲染在页面上，读者可以立即看到预览效果。
+读者展开演示框时，会显示源码和说明。如果点击 `Try in Jsfiddle` 按钮，
+就会打开 `jsfiddle.net` 并载入该示例的代码，读者可以自行修改代码并尝试。
 
-docsify同时支持[Vue](https://njleonzhang.github.io/docsify-demo-box-vue/)和[React](https://njleonzhang.github.io/docsify-demo-box-react/)版本的插件。
+同时支持 [Vue](https://njleonzhang.github.io/docsify-demo-box-vue/) 和 [React](https://njleonzhang.github.io/docsify-demo-box-react/)。
 
 ## 复制到剪贴板
 
-在所有的代码块上添加一个简单的`Click to copy`按钮来允许用户从你的文档中轻易地复制代码。由[@jperasmus](https://github.com/jperasmus)提供。
+为所有预格式化的代码块添加一个简单的 `Click to copy` 按钮，让用户可以轻松地从文档中复制示例代码。由 [@jperasmus](https://github.com/jperasmus) 提供。
 
 ```html
 <script src="//cdn.jsdelivr.net/npm/docsify-copy-code/dist/docsify-copy-code.min.js"></script>
 ```
 
-详情可参考 [README.md](https://github.com/jperasmus/docsify-copy-code/blob/master/README.md) 。
+详情请参阅[这里](https://github.com/jperasmus/docsify-copy-code/blob/master/README.md)。
 
 ## Disqus
 
-Disqus评论系统支持。 https://disqus.com/
+Disqus 评论系统。https://disqus.com/
 
 ```html
 <script>
   window.$docsify = {
-    disqus: 'shortname'
-  }
+    disqus: 'shortname',
+  };
 </script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/disqus.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/disqus.min.js"></script>
 ```
 
 ## Gitalk
 
-[Gitalk](https://github.com/gitalk/gitalk)，一个现代化的，基于Preact和Github Issue的评论系统。
+[Gitalk](https://github.com/gitalk/gitalk) 是一个基于 GitHub Issue 和 Preact 的现代化评论组件。
 
 ```html
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk/dist/gitalk.css">
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/gitalk/dist/gitalk.css" />
 
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/gitalk.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/gitalk.min.js"></script>
 <script src="//cdn.jsdelivr.net/npm/gitalk/dist/gitalk.min.js"></script>
 <script>
   const gitalk = new Gitalk({
-    clientID: 'Github Application Client ID',
-    clientSecret: 'Github Application Client Secret',
-    repo: 'Github repo',
-    owner: 'Github repo owner',
-    admin: ['Github repo collaborators, only these guys can initialize github issues'],
-    // facebook-like distraction free mode
-    distractionFreeMode: false
-  })
+    clientID: 'GitHub Application Client ID',
+    clientSecret: 'GitHub Application Client Secret',
+    repo: 'GitHub repo',
+    owner: 'GitHub repo owner',
+    admin: [
+      'GitHub repo collaborators, only these guys can initialize github issues',
+    ],
+    // 类似 Facebook 的无干扰模式
+    distractionFreeMode: false,
+  });
 </script>
 ```
 
-## Pagination
+## 分页导航
 
-docsify的分页导航插件，由[@imyelo](https://github.com/imyelo)提供。
+docsify 的分页导航插件，由 [@imyelo](https://github.com/imyelo) 提供。
 
 ```html
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
 <script src="//cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
 ```
 
-从[这里](https://github.com/imyelo/docsify-pagination#readme)获取更多信息。
+点击[这里](https://github.com/imyelo/docsify-pagination#readme)获取更多信息。
 
-## 字数统计
+## 选项卡
 
-这是一款为docsify提供文字统计的插件. [@827652549](https://github.com/827652549)提供
-
-它提供了统计中文汉字和英文单词的功能，并且排除了一些markdown语法的特殊字符例如*、-等
-
-**Add JS**
-
-```html
-<script src="//unpkg.com/docsify-count/dist/countable.js"></script>
-```
-
-**Add settings**
-
-```js
-window.$docsify = {
-  count:{
-    countable:true,
-    fontsize:'0.9em',
-    color:'rgb(90,90,90)',
-    language:'chinese'
-  }
-}
-```
-
-check [document](https://github.com/827652549/docsify-count)
-
-## Tabs
-
-这个插件用来在 Markdown 中显示选项卡。
+一个 docsify.js 插件，用于在 Markdown 中显示选项卡内容。
 
 - [文档和示例](https://jhildenbiddle.github.io/docsify-tabs)
 
-开发：[@jhildenbiddle](https://github.com/jhildenbiddle/docsify-tabs).
+由 [@jhildenbiddle](https://github.com/jhildenbiddle/docsify-tabs) 提供。
 
 ## 更多插件
 
-参考 [awesome-docsify](awesome?id=plugins)
+请参阅 [awesome-docsify](https://github.com/docsifyjs/awesome-docsify#plugins)

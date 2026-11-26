@@ -40,7 +40,7 @@ const zhSidebarText: Record<string, string> = {
   'CDN': 'CDN',
   'Offline Mode (PWA)': '离线模式（PWA）',
   'Embed Files': '文件嵌入',
-  'UI Kit': 'UI 组件',
+  'UI Kit': 'UI 组件库',
   'Upgrading': '升级',
   'v4 to v5': '从 v4 升级到 v5',
   'Awesome docsify': 'Awesome docsify',

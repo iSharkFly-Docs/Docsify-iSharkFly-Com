@@ -1,11 +1,11 @@
 # 自定义导航栏
 
 ## HTML
-如果你需要定制导航栏，可以用 HTML 创建一个导航栏。
 
-::: warning
-注意：文档的链接都要以 `#/` 开头。
-:::
+如果需要自定义导航，可以创建一个基于 HTML 的导航栏（Navbar）。
+
+> [!IMPORTANT] 重要
+> 注意，文档链接要以 `#/` 开头。
 
 ```html
 <!-- index.html -->
@@ -13,73 +13,80 @@
 <body>
   <nav>
     <a href="#/">EN</a>
-    <a href="#/zh-cn/">中文</a>
+    <a href="#/zh-cn/">简体中文</a>
   </nav>
   <div id="app"></div>
 </body>
 ```
 
-## 配置文件
+## Markdown
 
-那我们可以通过 Markdown 文件来配置导航。首先配置 `loadNavbar`，默认加载的文件为 `_navbar.md`。具体配置规则见[配置项#loadNavbar](/configuration#loadnavbar)。
-
+另外，你也可以把 `loadNavbar` 设置为 **true** 并创建 `_navbar.md`，用 Markdown 文件来定义导航，参见 [loadNavbar 配置项](configuration#loadnavbar)。
 
 ```html
 <!-- index.html -->
 
 <script>
   window.$docsify = {
-    loadNavbar: true
-  }
+    loadNavbar: true,
+  };
 </script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
 ```
 
 ```markdown
 <!-- _navbar.md -->
 
-* [En](/)
-* [简体中文](/zh-cn/)
+- [En](/)
+- [chinese](/zh-cn/)
 ```
 
-::: warning
-你需要在 `./docs` 目录下创建一个 `.nojekyll` 文件，以防止 GitHub Pages 忽略下划线开头的文件。
-:::
+创建下拉菜单：
 
-`_navbar.md` 加载逻辑和 `sidebar` 文件一致，从每层目录下获取。例如当前路由为 `/zh-cn/custom-navbar` 那么是从 `/zh-cn/_navbar.md` 获取导航栏。
+```markdown
+<!-- _navbar.md -->
+
+- Translations
+
+  - [En](/)
+  - [chinese](/zh-cn/)
+```
+
+> [!IMPORTANT] 重要
+> 你需要在 `./docs` 目录中创建一个 `.nojekyll` 文件，以防止 GitHub Pages 忽略以下划线开头的文件。
+
+`_navbar.md` 会从每一层目录中加载。如果当前目录没有 `_navbar.md`，则会回退到上一级目录。例如当前路径为 `/guide/quick-start`，则会从 `/guide/_navbar.md` 加载 `_navbar.md`。
 
 ## 嵌套
 
-如果导航内容过多，可以写成嵌套的列表，会被渲染成下拉列表的形式。
-
+你可以把条目缩进到某个父条目下面，从而创建子列表。
 
 ```markdown
-
 <!-- _navbar.md -->
 
-* 入门
+- Getting started
 
-  * [快速开始](zh-cn/quickstart.md)
-  * [多页文档](zh-cn/more-pages.md)
-  * [定制导航栏](zh-cn/custom-navbar.md)
-  * [封面](zh-cn/cover.md)
+  - [Quick start](quickstart.md)
+  - [Writing more pages](more-pages.md)
+  - [Custom navbar](custom-navbar.md)
+  - [Cover page](cover.md)
 
+- Configuration
 
-* 配置
-  * [配置项](zh-cn/configuration.md)
-  * [主题](zh-cn/themes.md)
-  * [使用插件](zh-cn/plugins.md)
-  * [Markdown 配置](zh-cn/markdown.md)
-  * [代码高亮](zh-cn/language-highlight.md)
+  - [Configuration](configuration.md)
+  - [Themes](themes.md)
+  - [Using plugins](plugins.md)
+  - [Markdown configuration](markdown.md)
+  - [Language highlight](language-highlight.md)
 ```
 
-效果图
+渲染效果如下：
 
-![嵌套导航栏](/_images/zh-cn/nested-navbar.png '嵌套导航栏')
+![嵌套导航栏](/_images/nested-navbar.png '嵌套导航栏')
 
-## 整合自定义导航栏与 emoji 插件
+## 自定义导航栏与 emoji 插件结合使用
 
-如果你使用 [emoji 插件](/plugins#emoji):
+如果你使用了 [emoji 插件](plugins#emoji)：
 
 ```html
 <!-- index.html -->
@@ -87,17 +94,17 @@
 <script>
   window.$docsify = {
     // ...
-  }
+  };
 </script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/emoji.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/plugins/emoji.min.js"></script>
 ```
 
-例如，你可以在自定义导航栏 Markdown 文件中使用旗帜表情：
+你就可以在自定义导航栏的 Markdown 文件中使用旗帜 emoji，例如：
 
 ```markdown
 <!-- _navbar.md -->
 
-* [:us:, :uk:](/)
-* [:cn:](/zh-cn/)
+- [:us:, :uk:](/)
+- [:cn:](/zh-cn/)
 ```

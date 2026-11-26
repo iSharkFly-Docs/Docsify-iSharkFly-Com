@@ -1,22 +1,12 @@
 # 兼容 Vue
 
-你可以直接在 Markdown 文件里写 Vue 代码，它将被执行。我们可以用它写一些 Vue 的 Demo 或者示例代码。
+Docsify 允许直接在 Markdown 页面中添加 [Vue.js](https://vuejs.org) 内容。这可以大大简化数据处理，并为你的站点添加响应式能力。
 
-首先，将 Vue[2.x](https://vuejs.org) 或 [3.x](https://v3.vuejs.org) 添加到你的`index.html`文件中。
+Vue 的[模板语法](https://vuejs.org/guide/essentials/template-syntax)可以用来为页面添加动态内容。当使用[数据](#data)、[计算属性](#computed-properties)、[方法](#methods)和[生命周期钩子](#lifecycle-hooks)时，Vue 内容会变得更加有趣。这些选项可以作为[全局选项](#global-options)指定，也可以在 DOM [挂载点](#mounts)和[组件](#components)中指定。
 
-为你的站点选择合适的生产版本或开发版本，以获得有用的控制台警告和 [Vue.js devtools](https://github.com/vuejs/vue-devtools) 支持。
+## 设置
 
-#### Vue 2.x
-
-```html
-<!-- Production -->
-<script src="//cdn.jsdelivr.net/npm/vue@2/dist/vue.min.js"></script>
-
-<!-- Development -->
-<script src="//cdn.jsdelivr.net/npm/vue@2/dist/vue.js"></script>
-```
-
-#### Vue 3.x
+首先，将 Vue.js 添加到你的 `index.html` 文件中。正式站点请选择生产版本；开发版本则提供有用的控制台警告和 [Vue.js devtools](https://github.com/vuejs/vue-devtools) 支持。
 
 ```html
 <!-- Production -->
@@ -28,18 +18,18 @@
 
 ## 模板语法
 
-Vue[模板语法](https://vuejs.org/v2/guide/syntax.html) 用于创建动态内容。无需额外的配置，这种语法提供了一些有用的功能，如支持 [JavaScript表达式](https://vuejs.org/v2/guide/syntax.html#Using-JavaScript-Expressions) 和 Vue[指令](https://vuejs.org/v2/guide/syntax.html#Directives) 的循环和条件渲染。
+Vue [模板语法](https://vuejs.org/guide/essentials/template-syntax)提供了一些有用的功能，例如支持 [JavaScript 表达式](https://vuejs.org/guide/essentials/template-syntax.html#using-javascript-expressions)，以及用于循环和条件渲染的 Vue [指令](https://vuejs.org/guide/essentials/template-syntax.html#directives)。
 
 ```markdown
-<!-- 在docsify中隐藏，在其他地方显示（如GitHub）。 -->
+<!-- 在 docsify 中隐藏，在其他地方（例如 GitHub）显示 -->
 <p v-if="false">Text for GitHub</p>
 
-<!-- Sequenced content (i.e. loop)-->
+<!-- 序列内容（即循环）-->
 <ul>
   <li v-for="i in 3">Item {{ i }}</li>
 </ul>
 
-<!-- JavaScript expressions -->
+<!-- JavaScript 表达式 -->
 <p>2 + 2 = {{ 2 + 2 }}</p>
 ```
 
@@ -53,11 +43,31 @@ Vue[模板语法](https://vuejs.org/v2/guide/syntax.html) 用于创建动态内�
   <p>2 + 2 = {{ 2 + 2 }}</p>
 </output>
 
-[在GitHub上查看输出](https://github.com/docsifyjs/docsify/blob/develop/docs/vue.md#template-syntax)
+[在 GitHub 上查看输出](https://github.com/docsifyjs/docsify/blob/develop/docs/vue.md#template-syntax)
 
-当使用[data](#data)、[computed properties](#computed-properties)、[methods](#methods)和[lifecycle hooks](#lifecycle-hooks)时，Vue内容会变得更加有趣。这些选项可以作为[全局选项](#global-options)或在DOM中的[mounts](#mounts)和[component](#components)来指定。
+## 代码块
 
-### Data
+默认情况下，Docsify 会忽略代码块中的 Vue 模板语法：
+
+````markdown
+```
+{{ message }}
+```
+````
+
+如果要处理代码块中的 Vue 模板语法，请用带有 `v-template` 属性的元素包裹该代码块：
+
+````markdown
+<div v-template>
+
+```
+{{ message }}
+```
+
+</div>
+````
+
+## 数据
 
 ```js
 {
@@ -71,28 +81,23 @@ Vue[模板语法](https://vuejs.org/v2/guide/syntax.html) 用于创建动态内�
 
 <!-- prettier-ignore-start -->
 ```markdown
-<!-- 在docsify中显示消息，在其他地方显示 "{{ message }}"（例如GitHub） -->
+<!-- 在 docsify 中显示 message，在其他地方（例如 GitHub）显示 "{{ message }}" -->
 {{ message }}
 
-<!-- 在docsify中显示消息，在其他地方隐藏（例如GitHub） -->
+<!-- 在 docsify 中显示 message，在其他地方（例如 GitHub）隐藏 -->
 <p v-text="message"></p>
-
-<!-- 在docsify中显示消息，在其他地方显示 text（例如GitHub） -->
-<p v-text="message">Text for GitHub</p>
 ```
 <!-- prettier-ignore-end -->
 
 <output v-pre data-lang="output">
-
-{{ message }}
+  <p>{{ message }}</p>
 
   <p v-text="message"></p>
-  <p v-text="message">Text for GitHub</p>
 </output>
 
-[在GitHub上查看输出](https://github.com/docsifyjs/docsify/blob/develop/docs/vue.md#data)
+[在 GitHub 上查看输出](https://github.com/docsifyjs/docsify/blob/develop/docs/vue.md#data)
 
-### Computed properties
+## 计算属性
 
 ```js
 {
@@ -125,7 +130,7 @@ Good {{ timeOfDay }}!
 
 </output>
 
-### Methods
+## 方法
 
 ```js
 {
@@ -150,7 +155,7 @@ Good {{ timeOfDay }}!
   <p><button @click="hello">Say Hello</button></p>
 </output>
 
-### Lifecycle Hooks
+## 生命周期钩子
 
 ```js
 {
@@ -167,7 +172,7 @@ Good {{ timeOfDay }}!
   }
 }
 
-// API response:
+// API 响应：
 // [
 //   { title: 'Image 1', url: 'https://domain.com/1.jpg' },
 //   { title: 'Image 2', url: 'https://domain.com/2.jpg' },
@@ -193,9 +198,9 @@ Good {{ timeOfDay }}!
   </div>
 </output>
 
-## Global options
+## 全局选项
 
-使用`vueGlobalOptions`来指定 [Vue options](https://vuejs.org/v2/api/#Options-Data) ，用于未明确挂载[vueMounts](#mounts)、[vueComponents](#components)或[markdown脚本](#markdown-script)的Vue内容。对全局`data`的更改将持续存在，并反映在任何使用全局引用的地方。
+使用 `vueGlobalOptions` 指定全局 Vue 选项，这些选项用于没有通过 [vueMounts](#mounts)、[vueComponents](#components) 或 [Markdown 脚本](#markdown-script)显式挂载的 Vue 内容。对全局 `data` 的更改会持续保留，并反映在所有使用全局引用的地方。
 
 ```js
 window.$docsify = {
@@ -211,35 +216,35 @@ window.$docsify = {
 
 ```markdown
 <p>
-  <button @click="count -= 1">-</button>
-  {{ count }}
   <button @click="count += 1">+</button>
+  {{ count }}
+  <button @click="count -= 1">-</button>
 </p>
 ```
 
 <output v-pre data-lang="output">
   <p>
-    <button @click="count -= 1">-</button>
-    {{ count }}
     <button @click="count += 1">+</button>
+    {{ count }}
+    <button @click="count -= 1">-</button>
   </p>
 </output>
 
-请注意当多个全局计数器呈现时的行为：
+请注意渲染多个全局计数器时的行为：
 
 <output v-pre data-lang="output">
   <p>
-    <button @click="count -= 1">-</button>
-    {{ count }}
     <button @click="count += 1">+</button>
+    {{ count }}
+    <button @click="count -= 1">-</button>
   </p>
 </output>
 
-对一个计数器的更改会影响两个计数器。这是因为两个实例都引用了相同的全局`count`值。现在，导航到一个新的页面，并返回本节，查看对全局数据的更改如何在页面加载之间持久化。
+对其中一个计数器的更改会同时影响两个计数器，这是因为两个实例引用的是同一个全局 `count` 值。现在，打开另一个页面再返回本节，可以看到对全局数据的更改在页面加载之间被保留了下来。
 
-## Mounts
+## 挂载点
 
-使用`vueMounts`来指定要挂载为 [Vue实例](https://vuejs.org/v2/guide/instance.html) 的DOM元素及其相关选项。挂载元素使用 [CSS选择器](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) 作为键，并使用一个包含Vue选项的对象作为其值。每次加载新页面时，Docsify将挂载主内容区域中第一个匹配的元素。挂载元素`data`对每个实例来说都是唯一的，并且在用户浏览网站时不会持久。
+使用 `vueMounts` 指定要挂载为 Vue 实例的 DOM 元素及其相关选项。挂载元素以 [CSS 选择器](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors)作为键，以包含 Vue 选项的对象作为值。每次加载新页面时，Docsify 都会挂载主内容区域中第一个匹配的元素。挂载元素的 `data` 对每个实例都是独立的，用户浏览站点时不会保留。
 
 ```js
 window.$docsify = {
@@ -257,21 +262,21 @@ window.$docsify = {
 
 ```markdown
 <div id="counter">
-  <button @click="count -= 1">-</button>
-  {{ count }}
   <button @click="count += 1">+</button>
+  {{ count }}
+  <button @click="count -= 1">-</button>
 </div>
 ```
 
 <output v-pre id="counter">
-  <button @click="count -= 1">-</button>
-  {{ count }}
   <button @click="count += 1">+</button>
+  {{ count }}
+  <button @click="count -= 1">-</button>
 </output>
 
-## Components
+## 组件
 
-使用`vueComponents`创建和注册全局[Vue组件](https://vuejs.org/v2/guide/components.html) 。组件是以组件名称为键，以包含Vue选项的对象为值来指定的。组件`data`对每个实例来说都是唯一的，并且在用户浏览网站时不会持久存在。
+使用 `vueComponents` 创建并注册全局 [Vue 组件](https://vuejs.org/guide/essentials/component-basics.html)。组件以组件名称作为键，以包含 Vue 选项的对象作为值。组件的 `data` 对每个实例都是独立的，用户浏览站点时不会保留。
 
 ```js
 window.$docsify = {
@@ -302,42 +307,30 @@ window.$docsify = {
   <button-counter></button-counter>
 </output>
 
-## Markdown script
+## Markdown 脚本
 
-Vue内容可以使用 Markdown 页面中的`<script>`标签进行挂载。
+可以在 Markdown 页面中使用 `<script>` 标签挂载 Vue 内容。
 
-::: warning
-只有 Markdown 文件中的第一个`<script>`标签会被执行。如果你想使用脚本标签挂载多个Vue实例，所有实例必须挂载在Markdown的第一个脚本标签内。
-:::
-
-```html
-<!-- Vue 2.x  -->
-<script>
-  new Vue({
-    el: '#example',
-    // Options...
-  });
-</script>
-```
+> [!IMPORTANT] 重要
+> 只有 Markdown 文件中的第一个 `<script>` 标签会被执行。如果你想用脚本标签挂载多个 Vue 实例，所有实例都必须在 Markdown 的第一个脚本标签内挂载。
 
 ```html
-<!-- Vue 3.x  -->
 <script>
   Vue.createApp({
-    // Options...
+    // 选项...
   }).mount('#example');
 </script>
 ```
 
-## Technical Notes
+## 技术说明
 
-- Docsify processes Vue content in the following order on each page load:
-  1. Execute markdown `<script>`
-  1. Register global `vueComponents`
-  1. Mount `vueMounts`
-  1. Auto-mount unmounted `vueComponents`
-  1. Auto-mount unmounted Vue template syntax using `vueGlobalOptions`
-- When auto-mounting Vue content, docsify will mount each top-level element in your markdown that contains template syntax or a component. For example, in the following HTML the top-level `<p>`, `<my-component />`, and `<div>` elements will be mounted.
+- Docsify 在每次加载页面时按以下顺序处理 Vue 内容：
+  1. 执行 Markdown 中的 `<script>`
+  1. 注册全局 `vueComponents`
+  1. 挂载 `vueMounts`
+  1. 自动挂载尚未挂载的 `vueComponents`
+  1. 使用 `vueGlobalOptions` 自动挂载尚未挂载的 Vue 模板语法
+- 自动挂载 Vue 内容时，docsify 会挂载 Markdown 中每个包含模板语法或组件的顶级元素。例如，在下面的 HTML 中，顶级的 `<p>`、`<my-component />` 和 `<div>` 元素会被挂载。
   ```html
   <p>{{ foo }}</p>
   <my-component />
@@ -346,25 +339,5 @@ Vue内容可以使用 Markdown 页面中的`<script>`标签进行挂载。
     <some-other-component />
   </div>
   ```
-- Docsify will not mount an existing Vue instance or an element that contains an existing Vue instance.
-- Docsify will automatically destroy/unmount all Vue instances it creates before each page load.
-
-## 说明
-
-- Docsify 在每次加载页面时按以下顺序处理Vue内容：
-  1.执行 Markdown `<script>`
-  1.注册全局 `vueComponents`
-  1.挂载 `vueMounts`
-  1.自动挂载未安装的 `vueComponents`
-  1.使用 `vueGlobalOptions` 自动挂载未安装的Vue模板语法
-- 自动挂载Vue内容时，docsify将挂载Markdown中包含模板语法或组件的每个顶级元素。例如，在以下HTML中，将安装顶级`<p>`，`<my-component />`和`<div>`元素。
-  ```html
-  <p>{{ foo }}</p>
-  <my-component />
-  <div>
-    <span>{{ bar }}</span>
-    <some-other-component />
-  </div>
-  ```
-- Docsify将不会挂载现有Vue实例或包含现有Vue实例的元素。
-- Docsify将在每次加载页面之前自动销毁/卸载其创建的所有Vue实例。
+- Docsify 不会挂载已有的 Vue 实例，也不会挂载包含已有 Vue 实例的元素。
+- Docsify 会在每次加载页面之前，自动销毁/卸载它创建的所有 Vue 实例。

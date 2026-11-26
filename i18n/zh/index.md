@@ -4,31 +4,27 @@
 
 ## 概述
 
-docsify 可以快速帮你生成文档网站。不同于 GitBook、Hexo 的地方是它不会生成静态的 `.html` 文件，所有转换工作都是在运行时。如果你想要开始使用它，只需要创建一个 `index.html` 就可以开始编写文档并直接[部署在 GitHub Pages](/deploy)。
-
-查看[快速开始](/quickstart)了解详情。
+docsify 可以即时把你的 Markdown 文件变成文档网站。与大多数文档网站生成工具不同，它不需要生成 HTML 文件，而是动态加载并解析 Markdown 文件，再把它们显示为网站。要开始使用，只需创建一个 `index.html` 文件并[部署到 GitHub Pages](/deploy)（详情请参阅[快速开始](/quickstart)指南）。
 
 ## 特性
 
-- 无需构建，写完文档直接发布
-- 容易使用并且轻量 (压缩后 ~21kB)
-- 智能的全文搜索
-- 提供多套主题
-- 丰富的 API
+- 无需静态生成 HTML 文件
+- 简单、轻量
+- 智能的全文搜索插件
+- 多套主题
+- 实用的插件 API
 - 支持 Emoji
-- 兼容 IE11
-- 支持服务端渲染 SSR ([示例](https://github.com/docsifyjs/docsify-ssr-demo))
 
 ## 示例
 
-可以查看 [Showcase](https://github.com/docsifyjs/docsify/#showcase) 来了解更多在使用 docsify 的文档项目。
+查看 [Showcase](https://github.com/docsifyjs/awesome-docsify#showcase)，了解哪些项目在使用 docsify。
 
 ## 捐赠
 
-如果你觉得 docsify 对你有帮助，或者想对我微小的工作一点资瓷，欢迎给我[捐赠](https://github.com/QingWei-Li/donate)。
+如果你觉得 docsify 对你有帮助，或者认为我的工作有价值，欢迎考虑捐赠。如果你能[请我喝杯咖啡](https://github.com/QingWei-Li/donate)，我会很开心。:heart:
 
 ## 社区
 
-在 [Discord](https://discord.gg/3NwKFyR) 的社区里可以找到 docsify 的用户和开发者团队。
+用户和开发团队通常都在 [Discord 服务器](https://discord.gg/3NwKFyR)里。
 
 访问 [iSharkFly 社区](https://www.isharkfly.com/tag/docsify) 来参与中文环境下的部署，开发和讨论。

@@ -1,61 +1,57 @@
 # CDN
 
-推荐使用 [jsDelivr](//cdn.jsdelivr.net)，能及时获取到最新版。你也可以在[cdn.jsdelivr.net/npm/docsify/](cdn.jsdelivr.net/npm/docsify/)中浏览npm包的源代码。
+docsify 的 [npm 包](https://www.npmjs.com/package/docsify)在每次发布时都会自动发布到各个 CDN，可以在这些 CDN 上浏览包的内容。
 
-## 获取最新版本
+docsify 推荐首选 [jsDelivr](//cdn.jsdelivr.net) 作为 CDN：
 
-不指定特定版本号时将引入最新版。
+- https://cdn.jsdelivr.net/npm/docsify/
 
-```html
-<!-- 引入 css -->
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/themes/vue.css">
+也可以使用其他 CDN，在无法访问 jsDelivr 的地区可能需要用到它们：
 
-<!-- 引入 script -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.js"></script>
-```
-
-也可以使用 [压缩版文件](#compressed-file).
-
-## 获取指定版本
-
-如果担心频繁地版本更新又可能引入未知 Bug，我们也可以使用具体的版本。规则是 `//cdn.jsdelivr.net/npm/docsify@VERSION/`
-
-```html
-<!-- 引入 css -->
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4.10.2/themes/vue.css">
-
-<!-- 引入 script -->
-<script src="//cdn.jsdelivr.net/npm/docsify@4.10.2/lib/docsify.js"></script>
-```
-
-::: warning
-指定 *VERSION* 为 `latest` 可以强制每次都请求最新版本。
-:::
-
-## 压缩版
-
-CSS 的压缩文件位于 `/lib/themes/` 目录下，JS 的压缩文件是原有文件路径的基础上加 `.min` 后缀。
-
-```html
-<!-- 引入 css -->
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify/lib/themes/vue.css">
-
-<!-- 引入 script -->
-<script src="//cdn.jsdelivr.net/npm/docsify/lib/docsify.min.js"></script>
-```
-
-```html
-<!-- 引入 css -->
-<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4.10.2/lib/themes/vue.css">
-
-<!-- 引入 script -->
-<script src="//cdn.jsdelivr.net/npm/docsify@4.10.2/lib/docsify.min.js"></script>
-```
-
-## 其他 CDN
-
-- https://www.bootcdn.cn/docsify/ (支持国内)
-- https://cdn.jsdelivr.net/npm/docsify/ (国内外都支持)
 - https://cdnjs.com/libraries/docsify
 - https://unpkg.com/browse/docsify/
 
+## 指定版本
+
+请注意下方 CDN 地址中的 `@` 版本锁定。通过它可以指定最新的主版本、次版本、修订版本，或者某个具体的 [semver](https://semver.org) 版本号。
+
+- 主版本（MAJOR）包含不兼容的变更<br>
+  `1.0.0` → `2.0.0`
+- 次版本（MINOR）包含向下兼容的新功能<br>
+  `1.0.0` → `1.1.0`
+- 修订版本（PATCH）包含向下兼容的问题修复<br>
+  `1.0.0` → `1.0.1`
+
+去掉文件名中的 `.min` 即可获取未压缩的资源。
+
+## 最新主版本
+
+指定最新主版本后，你的网站会在新版本发布时自动获得所有向下兼容的改进（次版本更新）和问题修复（修订版本更新）。如果你希望在新版本发布时以最小的风险、零维护地保持网站更新，这是个不错的选择。
+
+> [!TIP] 提示
+> 发布新的主版本时，你需要手动更新 CDN 地址中 `@` 符号后面的主版本号。
+
+<!-- prettier-ignore -->
+```html
+<!-- Theme -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5/dist/themes/addons/vue.min.css" />
+
+<!-- Docsify -->
+<script src="//cdn.jsdelivr.net/npm/docsify@5/dist/docsify.min.js"></script>
+```
+
+## 具体版本
+
+指定确切的版本号可以避免今后的任何更新影响你的网站。如果你希望在新版本发布时手动更新资源，这是个不错的选择。
+
+> [!TIP] 提示
+> 发布新版本时，你需要手动更新 CDN 地址中 `@` 符号后面的版本号。
+
+<!-- prettier-ignore -->
+```html
+<!-- Theme -->
+<link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@5.0.0/dist/themes/addons/vue.min.css" />
+
+<!-- Docsify -->
+<script src="//cdn.jsdelivr.net/npm/docsify@5.0.0/dist/docsify.min.js"></script>
+```

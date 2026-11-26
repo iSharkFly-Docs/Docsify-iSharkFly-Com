@@ -4,39 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9889cd2c-9966-47d6-b992-eb4c6848c754" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.vitepress/config.mts" beforeDir="false" afterPath="$PROJECT_DIR$/.vitepress/config.mts" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/i18n/zh/more-pages.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/i18n/zh/ssr.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/import-docsify.mjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/import-docsify.mjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/nav.json" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/nav.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cdn.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/cdn.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/configuration.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/configuration.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/cover.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/cover.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/custom-navbar.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/custom-navbar.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/deploy.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/deploy.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/embed-files.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/embed-files.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/emoji.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/emoji.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/helpers.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/helpers.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/index.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/index.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/language-highlight.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/language-highlight.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/markdown.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/markdown.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/more-pages.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/plugins.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/plugins.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/example-with-yaml.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/example-with-yaml.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/example.html" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/example.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/example.js" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/example.js" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/example.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/example.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/icon.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/icon.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/powered-by-vercel.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/powered-by-vercel.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/public/_media/vercel_logo.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/public/_media/vercel_logo.svg" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/pwa.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/pwa.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/quickstart.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/quickstart.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/ssr.md" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/themes.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/themes.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/vue.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/vue.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/write-a-plugin.md" beforeDir="false" afterPath="$PROJECT_DIR$/src/write-a-plugin.md" afterDir="false" />
-    </list>
+    <list default="true" id="9889cd2c-9966-47d6-b992-eb4c6848c754" name="Changes" comment="" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -48,6 +16,11 @@
     </execution>
   </component>
   <component name="Git.Settings">
+    <option name="RECENT_BRANCH_BY_REPOSITORY">
+      <map>
+        <entry key="$PROJECT_DIR$" value="main" />
+      </map>
+    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory"><![CDATA[{
@@ -77,7 +50,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "feature/cn",
     "ignore.virus.scanning.warn.message": "true",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
@@ -102,7 +75,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1716613044992</updated>
-      <workItem from="1795666869067" duration="618000" />
+      <workItem from="1795666869067" duration="725000" />
     </task>
     <servers />
   </component>

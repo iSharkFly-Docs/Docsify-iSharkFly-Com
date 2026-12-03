@@ -384,7 +384,7 @@ dist
 /.vitepress/generated/
 /.vitepress/dist/
 /.vitepress/.temp/
-/.vitepress/node_modules/
+
 
 ### Cloudflare Wrangler ###
 .wrangler/

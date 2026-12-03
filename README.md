@@ -22,24 +22,22 @@ docsify.isharkfly.com 站点源码。站点使用 [VitePress](https://vitepress.
 ├── .vitepress/
 │   ├── config.mts           VitePress 配置
 │   └── theme/               主题：语言切换、未翻译提示
+├── package.json             依赖与构建脚本（pnpm）
 ├── wrangler.jsonc           Cloudflare 部署配置
 └── Jenkinsfile              CI：构建并部署到 Cloudflare
 ```
 
 ## 本地开发
 
-文档工具链安装在 `.vitepress/node_modules`（与 Jenkins 一致）：
+使用 pnpm 管理依赖（与 Jenkins 一致，Node 22 下先执行 `corepack enable`）：
 
 ```bash
-npm install --prefix .vitepress --no-save --no-package-lock vitepress@1.6.3 vue@3.5.13 wrangler@4.164.0
-
-node scripts/generate.mjs
-node scripts/sync-zh.mjs
-node .vitepress/node_modules/vitepress/bin/vitepress.js dev .     # 本地预览
-node .vitepress/node_modules/vitepress/bin/vitepress.js build .   # 构建到 .vitepress/dist
+pnpm install
+pnpm run docs:dev      # 本地预览（会先运行 generate.mjs 和 sync-zh.mjs）
+pnpm run docs:build    # 构建到 .vitepress/dist
 ```
 
-修改 `src/` 或 `i18n/zh/` 后需要重新运行 `sync-zh.mjs`。
+修改 `src/` 或 `i18n/zh/` 后需要重新运行 `pnpm run docs:prepare`（或重启 `docs:dev`）。
 
 > Windows 下请在盘符为大写的路径中运行（例如 `D:\WorkDir\...`），否则 VitePress 构建会报 `Cannot read properties of undefined (reading 'imports')`。
 

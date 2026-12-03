@@ -17,6 +17,20 @@ const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const englishSrcDir = path.join(rootDir, 'src');
 
 const EN_PREFIX = '/en';
+const FORUM_URL = 'https://www.isharkfly.com/tag/docsify';
+const SOURCE_URL = 'https://src.sharkdat.com/iSharkFly-Docs/Docsify-iSharkFly-Com';
+
+// iSharkFly links shown as a dropdown at the end of the nav bar.
+function isharkflyNav(zh: boolean): DefaultTheme.NavItem {
+  return {
+    text: 'iSharkFly',
+    items: [
+      { text: zh ? 'iSharkFly 论坛' : 'iSharkFly Forum', link: FORUM_URL },
+      { text: zh ? '文档导航' : 'Docs Portal', link: 'https://docs.isharkfly.com/' },
+      { text: zh ? '本站源码' : 'Source Code', link: SOURCE_URL },
+    ],
+  };
+}
 
 // Sidebar text (groups and pages) shown on the Chinese site; English text comes from scripts/nav.json.
 const zhSidebarText: Record<string, string> = {
@@ -125,6 +139,7 @@ for (const [key, locale] of Object.entries(site.locales)) {
         { text: '指南', link: `${locale.base}quickstart`, activeMatch: `^${locale.base}(?!configuration|themes|plugins|write-a-plugin)` },
         { text: '配置项', link: `${locale.base}configuration`, activeMatch: `^${locale.base}(configuration|themes)` },
         { text: '插件', link: `${locale.base}plugins`, activeMatch: `^${locale.base}(plugins|write-a-plugin)` },
+        isharkflyNav(true),
       ],
       sidebar: mapSidebar(locale.sidebar, link => link, text => zhSidebarText[text] ?? text),
     },
@@ -142,6 +157,7 @@ for (const [key, locale] of Object.entries(site.locales)) {
         { text: 'Guide', link: `${enBase}quickstart`, activeMatch: `^${enBase}(?!configuration|themes|plugins|write-a-plugin)` },
         { text: 'Configuration', link: `${enBase}configuration`, activeMatch: `^${enBase}(configuration|themes)` },
         { text: 'Plugins', link: `${enBase}plugins`, activeMatch: `^${enBase}(plugins|write-a-plugin)` },
+        isharkflyNav(false),
       ],
       sidebar: mapSidebar(locale.sidebar, enLink, text => text),
     },
@@ -200,6 +216,14 @@ export default defineConfig({
         f.parentNode.insertBefore(j, f);
     })(window, document, 'script', 'dataLayer', 'GTM-W3NL9V');`],
     // End Google Tag Manager
+    // Matomo Tag Manager
+    ['script', {}, `var _mtm = window._mtm = window._mtm || [];
+    _mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+    (function() {
+      var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+      g.async=true; g.src='https://analytics.sharkdat.com/js/container_yMtZdGlf.js'; s.parentNode.insertBefore(g,s);
+    })();`],
+    // End Matomo Tag Manager
   ],
   markdown: {
     theme: { light: 'github-light', dark: 'github-dark' },
@@ -236,22 +260,6 @@ export default defineConfig({
   } as DefaultTheme.Config,
   vite: {
     build: { chunkSizeWarningLimit: 4096 },
-    plugins: [
-      {
-        // 文档工具链只安装在 .vitepress/node_modules，项目根目录没有 node_modules。
-        // SSR 构建时 site/*.md 会 import "vue" 和 "vue/server-renderer"，Vite 从 site/ 向上查找
-        // 解析不到（Jenkins 上报 "Rollup failed to resolve import"；本地若上级目录恰好有
-        // node_modules 则不会暴露）。SSR 产物在 .vitepress/.temp/ 中由 Node 运行，能从
-        // .vitepress/node_modules 加载这些包，所以 SSR 时直接标为 external。
-        // 浏览器端构建不受影响：VitePress 已为 "vue" 配置了指向自身依赖的别名。
-        name: 'docs-tools-ssr-externals',
-        enforce: 'pre',
-        resolveId(id, _importer, options) {
-          if (options?.ssr && /^(vue|@vue\/[^/]+)(\/.*)?$/.test(id))
-            return { id, external: true };
-        },
-      },
-    ],
     resolve: {
       alias: [
         {

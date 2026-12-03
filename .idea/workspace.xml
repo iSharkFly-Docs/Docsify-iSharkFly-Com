@@ -4,7 +4,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="9889cd2c-9966-47d6-b992-eb4c6848c754" name="Changes" comment="" />
+    <list default="true" id="167d0e0c-94ac-4a6d-9d03-cce8283b7ac7" name="Changes" comment="添加 MTM" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -16,11 +16,6 @@
     </execution>
   </component>
   <component name="Git.Settings">
-    <option name="RECENT_BRANCH_BY_REPOSITORY">
-      <map>
-        <entry key="$PROJECT_DIR$" value="main" />
-      </map>
-    </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="GitHubPullRequestSearchHistory"><![CDATA[{
@@ -35,12 +30,71 @@
     "accountId": "48999b7e-780c-4014-b24e-9fec40c93db8"
   }
 }]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0013340236952033" />
+      <entry key="MS500" value="1.2745895188575451" />
+      <entry key="S2" value="2.221629401681425" />
+      <entry key="S5" value="3.026473349512821" />
+      <entry key="S10" value="3.452539245303355" />
+      <entry key="S30" value="3.8018928571373434" />
+      <entry key="S60" value="3.8988429810107346" />
+      <entry key="M2" value="3.9488835731803316" />
+      <entry key="M5" value="3.979422753462898" />
+      <entry key="M10" value="3.989689464744815" />
+      <entry key="M15" value="3.993121430621307" />
+      <entry key="M30" value="3.9965582732320186" />
+      <entry key="H1" value="3.9982785256319593" />
+      <entry key="H2" value="3.999139110011879" />
+      <entry key="H4" value="3.999569516797651" />
+      <entry key="D1" value="3.9999282474922855" />
+      <entry key="W1" value="3.9999897495117716" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="0.0" />
+      <entry key="M5" value="0.0" />
+      <entry key="M10" value="0.0" />
+      <entry key="M15" value="0.0" />
+      <entry key="M30" value="0.0" />
+      <entry key="H1" value="0.0" />
+      <entry key="H2" value="0.0" />
+      <entry key="H4" value="0.0" />
+      <entry key="D1" value="0.0" />
+      <entry key="W1" value="0.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.9278071346976247" />
+      <entry key="MS500" value="1.2543880001723253" />
+      <entry key="S2" value="2.2102130694178594" />
+      <entry key="S5" value="3.019424892916717" />
+      <entry key="S10" value="3.4483454042528843" />
+      <entry key="S30" value="3.8003108553731257" />
+      <entry key="S60" value="3.898026382540723" />
+      <entry key="M2" value="3.948468663716445" />
+      <entry key="M5" value="3.9792551754967604" />
+      <entry key="M10" value="3.989605404389704" />
+      <entry key="M15" value="3.993065329905056" />
+      <entry key="M30" value="3.996530192590376" />
+      <entry key="H1" value="3.9982644777320426" />
+      <entry key="H2" value="3.9991320841661193" />
+      <entry key="H4" value="3.999566003400692" />
+      <entry key="D1" value="3.9999276618602706" />
+      <entry key="W1" value="3.999989665848442" />
+    </decayedShown>
+  </component>
   <component name="PhpWorkspaceProjectConfiguration" interpreter_name="PHP" />
   <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4,
-  "fromUser": false
+  "customColor": "",
+  "associatedIndex": 4
 }]]></component>
-  <component name="ProjectId" id="3Md3xvrNZ5PY655ap55FVYMUNfj" />
+  <component name="ProjectId" id="3MyeQO72N6x2fDVc4ZkhWXknbYR" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -49,6 +103,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "git-widget-placeholder": "feature/cn",
     "ignore.virus.scanning.warn.message": "true",
@@ -57,8 +112,9 @@
     "node.js.detected.package.tslint": "true",
     "node.js.selected.package.eslint": "(autodetect)",
     "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "yarn",
-    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true"
+    "nodejs_package_manager_path": "npm",
+    "python.packages.toolwindow.project.migrated.to.right.top.v2": "true",
+    "ts.external.directory.path": "C:\\Users\\yhu\\AppData\\Roaming\\npm\\node_modules\\typescript\\lib"
   }
 }]]></component>
   <component name="SharedIndexes">
@@ -70,16 +126,38 @@
   </component>
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="9889cd2c-9966-47d6-b992-eb4c6848c754" name="Changes" comment="" />
+      <changelist id="167d0e0c-94ac-4a6d-9d03-cce8283b7ac7" name="Changes" comment="" />
       <created>1716613044992</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1716613044992</updated>
-      <workItem from="1795666869067" duration="725000" />
+      <workItem from="1796327219339" duration="971000" />
     </task>
+    <task id="LOCAL-00001" summary="按照 Docs-iSharkFly-Com 项目 Jenkins 的部署方式对齐当前项目">
+      <option name="closed" value="true" />
+      <created>1796327471657</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1796327471657</updated>
+    </task>
+    <task id="LOCAL-00002" summary="添加 MTM">
+      <option name="closed" value="true" />
+      <created>1796327518288</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1796327518288</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="按照 Docs-iSharkFly-Com 项目 Jenkins 的部署方式对齐当前项目" />
+    <MESSAGE value="添加 MTM" />
+    <option name="LAST_COMMIT_MESSAGE" value="添加 MTM" />
   </component>
 </project>
